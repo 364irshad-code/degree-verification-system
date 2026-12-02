@@ -1,5 +1,6 @@
 package model;
 
+/** In-memory gateway used for development and testing. */
 public class SimulatedGateway extends BlockchainGateway {
     private BlockchainTransaction[] ledger;
     private int ledgerSize;

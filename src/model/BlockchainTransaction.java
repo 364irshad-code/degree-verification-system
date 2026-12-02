@@ -42,8 +42,8 @@ public class BlockchainTransaction implements Displayable {
     }
 
     @Override
-    public void display() {
-        System.out.println("Transaction " + transactionId + " | Degree " + degreeId
-                + " | " + status + " | " + timestamp);
+    public String getDisplayText() {
+        return "Transaction " + transactionId + " | Degree " + degreeId
+                + " | " + status + " | " + timestamp;
     }
 }

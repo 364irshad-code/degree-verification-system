@@ -9,7 +9,7 @@ public class QRCode implements Displayable {
     private String createdOn;
 
     public QRCode(String qrId, String verificationLink) {
-        this(qrId, verificationLink, "[QR:" + verificationLink + "]", "2026-11-20");
+        this(qrId, verificationLink, "[QR:" + verificationLink + "]", "2026-11-30");
     }
 
     public QRCode(String qrId, String verificationLink, String imageData, String createdOn) {
@@ -46,7 +46,7 @@ public class QRCode implements Displayable {
     }
 
     @Override
-    public void display() {
-        System.out.println("QR Code " + qrId + " -> " + imageData + " (created " + createdOn + ")");
+    public String getDisplayText() {
+        return "QR Code " + qrId + " -> " + imageData + " (created " + createdOn + ")";
     }
 }

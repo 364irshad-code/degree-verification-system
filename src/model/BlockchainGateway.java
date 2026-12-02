@@ -1,5 +1,6 @@
 package model;
 
+/** Abstract boundary class that hides the blockchain network (Assignment 3). */
 public abstract class BlockchainGateway {
     private String networkUrl;
     private String contractAddress;
@@ -25,7 +26,6 @@ public abstract class BlockchainGateway {
     // Concrete methods
     public boolean connect() {
         connected = true;
-        System.out.println("Connected to blockchain network: " + networkUrl);
         return connected;
     }
 

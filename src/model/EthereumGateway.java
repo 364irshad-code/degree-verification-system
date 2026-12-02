@@ -1,7 +1,7 @@
 package model;
 
 // NOTE: no external library is allowed, so this class only imitates the real
-// Ethereum network. It prints what a real call would do and keeps the data in an array.
+// Ethereum network and keeps the data in an array.
 public class EthereumGateway extends BlockchainGateway {
     private String web3Provider;
     private String signerAlias;
@@ -47,8 +47,6 @@ public class EthereumGateway extends BlockchainGateway {
         if (!isReachable() || chainSize >= chain.length) {
             return null;
         }
-        System.out.println("[Ethereum] Calling smart contract on chain " + chainId
-                + " signed by " + signerAlias + " (gas limit " + gasLimit + ")");
         BlockchainTransaction tx = new BlockchainTransaction("0xETH" + (5000 + chainSize),
                 degreeId, hash, issueDate);
         chain[chainSize] = tx;
@@ -63,7 +61,6 @@ public class EthereumGateway extends BlockchainGateway {
         }
         int pos = indexOf(degreeId);
         if (pos >= 0) {
-            System.out.println("[Ethereum] Reading record from smart contract...");
             return chain[pos];
         }
         return null;
@@ -75,7 +72,6 @@ public class EthereumGateway extends BlockchainGateway {
         if (pos < 0) {
             return null;
         }
-        System.out.println("[Ethereum] Setting status Revoked in smart contract...");
         chain[pos].setStatus("Revoked");
         chain[pos].setTimestamp(date);
         return chain[pos];

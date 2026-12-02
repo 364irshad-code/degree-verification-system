@@ -2,6 +2,11 @@ package model;
 
 import interfaces.Displayable;
 
+/**
+ * One degree record and its life cycle state.
+ * SRP: this class only holds degree data and state changes.
+ * Hash calculation moved to HashCalculator; printing replaced by getDisplayText().
+ */
 public class Degree implements Displayable {
     public static final String PENDING = "Pending";
     public static final String PROCESSING = "Processing";
@@ -85,18 +90,6 @@ public class Degree implements Displayable {
         return false;
     }
 
-    // Simple hash (replaces SHA-256 because no library is allowed)
-    public String calculateHash() {
-        String data = degreeId + "|" + studentName + "|" + rollNumber + "|" + program
-                + "|" + (int) (cgpa * 100) + "|" + graduationYear;     // type casting
-        long h = 7;
-        for (int i = 0; i < data.length(); i++) {
-            h = h * 31 + data.charAt(i);
-            h = h % 1000000007L;
-        }
-        return "HASH-" + h;
-    }
-
     public boolean isIssued() {
         return status.equals(ISSUED) || status.equals(REVOKED);
     }
@@ -124,23 +117,22 @@ public class Degree implements Displayable {
     }
 
     @Override
-    public void display() {
-        System.out.println("------------------------------------");
-        System.out.println("Degree ID       : " + degreeId);
-        System.out.println("Student Name    : " + studentName);
-        System.out.println("Roll Number     : " + rollNumber);
-        System.out.println("Program         : " + program);
-        System.out.println("CGPA            : " + cgpa);
-        System.out.println("Graduation Year : " + graduationYear);
-        System.out.println("Status          : " + status);
+    public String getDisplayText() {
+        String text = "Degree ID       : " + degreeId + "\n"
+                + "Student Name    : " + studentName + "\n"
+                + "Roll Number     : " + rollNumber + "\n"
+                + "Program         : " + program + "\n"
+                + "CGPA            : " + cgpa + "\n"
+                + "Graduation Year : " + graduationYear + "\n"
+                + "Status          : " + status;
         if (isIssued()) {
-            System.out.println("Issue Date      : " + issueDate);
-            System.out.println("Issued By       : " + issuedBy);
-            System.out.println("Degree Hash     : " + degreeHash);
+            text = text + "\nIssue Date      : " + issueDate
+                    + "\nIssued By       : " + issuedBy
+                    + "\nDegree Hash     : " + degreeHash;
         }
         if (qrCode != null) {
-            System.out.println("Verification URL: " + qrCode.getLink());
+            text = text + "\nVerification URL: " + qrCode.getLink();
         }
-        System.out.println("------------------------------------");
+        return text;
     }
 }

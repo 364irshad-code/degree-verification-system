@@ -25,29 +25,11 @@ public class Employer extends User {
     public void setVerificationCount(int verificationCount) { this.verificationCount = verificationCount; }
 
     @Override
-    public boolean login(String username, String password) {
-        boolean ok = super.login(username, password);
-        if (ok) {
-            System.out.println("Employer from " + organizationName + " logged in.");
-        }
-        return ok;
-    }
-
-    @Override
     public String[] getPermissions() {
-        return new String[] { "verify degree by Degree ID or QR code" };
+        return new String[] { "verify degree" };
     }
 
-    public VerificationResult verifyDegree(VerificationController controller, String degreeId) {
+    public void recordVerification() {
         verificationCount = verificationCount + 1;
-        return controller.verifyDegree(degreeId);
-    }
-
-    public String scanQRCode(String qrData) {
-        return QRCode.decode(qrData);
-    }
-
-    public String viewResult(VerificationResult result) {
-        return "[" + result.getOutcome() + "] " + result.getMessage();
     }
 }

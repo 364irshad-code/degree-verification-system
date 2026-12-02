@@ -4,6 +4,7 @@ public class Registrar extends User {
     private String staffId;
     private String department;
     private String designation;
+    private int loginCount;
 
     public Registrar(String userId, String username, String password,
                      String staffId, String department, String designation) {
@@ -11,6 +12,7 @@ public class Registrar extends User {
         this.staffId = staffId;
         this.department = department;
         this.designation = designation;
+        this.loginCount = 0;
     }
 
     public Registrar(String userId, String username, String password) {
@@ -23,30 +25,24 @@ public class Registrar extends User {
     public void setDepartment(String department) { this.department = department; }
     public String getDesignation() { return designation; }
     public void setDesignation(String designation) { this.designation = designation; }
+    public int getLoginCount() { return loginCount; }
 
     @Override
     public boolean login(String username, String password) {
         boolean ok = super.login(username, password);      // super in method
         if (ok) {
-            System.out.println("Registrar " + staffId + " (" + department + ") logged in successfully.");
+            loginCount = loginCount + 1;
         }
         return ok;
     }
 
     @Override
     public String[] getPermissions() {
-        return new String[] { "add degree record", "view pending degrees", "issue degree", "revoke degree" };
+        return new String[] { "add degree record", "view pending degrees",
+                "view all degree records", "issue degree", "revoke degree" };
     }
 
-    public Degree[] viewPendingDegrees(IssuanceController controller) {
-        return controller.listPendingDegrees();
-    }
-
-    public Degree issueDegree(IssuanceController controller, String degreeId) {
-        return controller.issueDegree(degreeId, staffId);
-    }
-
-    public boolean revokeDegree(IssuanceController controller, String degreeId) {
-        return controller.revokeDegree(degreeId, staffId);
+    public String getTitleLine() {
+        return designation + ", " + department + " (" + staffId + ")";
     }
 }

@@ -5,12 +5,12 @@ import interfaces.Displayable;
 public class VerificationResult implements Displayable {
     private String resultId;
     private String degreeId;
-    private String outcome;     // Valid, Invalid, Revoked, Not Found
+    private String outcome;     // Valid, Invalid, Revoked, Not Found, ...
     private String message;
     private String checkedAt;
 
     public VerificationResult(String resultId, String degreeId, String outcome, String message) {
-        this(resultId, degreeId, outcome, message, "2026-11-20");
+        this(resultId, degreeId, outcome, message, "2026-11-30");
     }
 
     public VerificationResult(String resultId, String degreeId, String outcome,
@@ -38,13 +38,11 @@ public class VerificationResult implements Displayable {
     }
 
     @Override
-    public void display() {
-        System.out.println("====================================");
-        System.out.println("Result ID  : " + resultId);
-        System.out.println("Degree ID  : " + degreeId);
-        System.out.println("Outcome    : " + outcome);
-        System.out.println("Message    : " + message);
-        System.out.println("Checked At : " + checkedAt);
-        System.out.println("====================================");
+    public String getDisplayText() {
+        return "Result ID  : " + resultId + "\n"
+                + "Degree ID  : " + degreeId + "\n"
+                + "Outcome    : " + outcome + "\n"
+                + "Message    : " + message + "\n"
+                + "Checked At : " + checkedAt;
     }
 }

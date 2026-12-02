@@ -29,27 +29,11 @@ public class Student extends User {
     public void setCgpa(float cgpa) { this.cgpa = cgpa; }
 
     @Override
-    public boolean login(String username, String password) {
-        boolean ok = super.login(username, password);
-        if (ok) {
-            System.out.println("Student " + rollNumber + " logged in.");
-        }
-        return ok;
-    }
-
-    @Override
     public String[] getPermissions() {
         return new String[] { "view own degree", "get verification link", "share QR code" };
     }
 
-    public Degree[] viewMyDegree(DegreeRepository repository) {
-        return repository.findByRollNumber(rollNumber);
-    }
-
-    public String getVerificationLink(Degree degree) {
-        if (degree.getQrCode() == null) {
-            return "Degree not issued yet";
-        }
-        return degree.getQrCode().getLink();
+    public boolean isGraduated(int currentYear) {
+        return currentYear >= graduationYear && graduationYear > 0;
     }
 }
